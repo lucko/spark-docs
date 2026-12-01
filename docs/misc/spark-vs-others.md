@@ -32,7 +32,7 @@ Timings can do the following things that spark does not:
 * Display output in a way that is more easily understandable by server admins unfamiliar with reading profiler data
 * Break down server activity by "friendly" descriptions of the nature of the work being performed
 
-If these things are important to you, then timings is likely a better option.
+If these things are important to you, then timings could be a better option.
 
 However, if they are less important, then spark has a few advantages:
 

@@ -31,7 +31,7 @@ When true, spark will automatically start profiling in the background when the s
 
 #### Example (environment variable)
 ```shell
-export SPARK_BACKGROUNDPROFILER=true
+export SPARK_BACKGROUND_PROFILER=true
 ```
 
 #### Example (system property)
@@ -52,7 +52,7 @@ The interval that the background profiler should sample at. The default value is
 
 #### Example (environment variable)
 ```shell
-export SPARK_BACKGROUNDPROFILERINTERVAL=10
+export SPARK_BACKGROUND_PROFILER_INTERVAL=10
 ```
 
 #### Example (system property)
@@ -75,7 +75,7 @@ The default value is `"async"`, but `"java"` is also supported.
 
 #### Example (environment variable)
 ```shell
-export SPARK_BACKGROUNDPROFILERENGINE=async
+export SPARK_BACKGROUND_PROFILER_ENGINE=async
 ```
 
 #### Example (system property)
@@ -100,7 +100,7 @@ The default value is [`"https://spark.lucko.me/"`](https://spark.lucko.me/).
 
 #### Example (environment variable)
 ```shell
-export SPARK_VIEWERURL=https://spark.lucko.me/
+export SPARK_VIEWER_URL=https://spark.lucko.me/
 ```
 
 #### Example (system property)
@@ -123,7 +123,7 @@ The default value is `"https://spark-usercontent.lucko.me/"`.
 
 #### Example (environment variable)
 ```shell
-export SPARK_BYTEBINURL=https://spark-usercontent.lucko.me/
+export SPARK_BYTEBIN_URL=https://spark-usercontent.lucko.me/
 ```
 
 #### Example (system property)
@@ -146,7 +146,7 @@ The default value is `"spark-usersockets.lucko.me"`.
 
 #### Example (environment variable)
 ```shell
-export SPARK_BYTESOCKSHOST=spark-usersockets.lucko.me
+export SPARK_BYTESOCKS_HOST=spark-usersockets.lucko.me
 ```
 
 #### Example (system property)
@@ -169,7 +169,7 @@ The default value is `true`.
 
 #### Example (environment variable)
 ```shell
-export SPARK_OVERRIDETPSCOMMAND=true
+export SPARK_OVERRIDE_TPS_COMMAND=true
 ```
 
 #### Example (system property)
@@ -192,7 +192,7 @@ The default value is `false`.
 
 #### Example (environment variable)
 ```shell
-export SPARK_DISABLERESPONSEBROADCAST=false
+export SPARK_DISABLE_RESPONSE_BROADCAST=false
 ```
 
 #### Example (system property)
@@ -210,9 +210,14 @@ The default value is `300`.
 
 :::note
 
-This setting can only be configured using a system property.
+This setting can only be configured using an environment variable or system property.
 
 :::
+
+#### Example (environment variable)
+```shell
+export SPARK_MAX_STACK_DEPTH=300
+```
 
 #### Example (system property)
 ```shell
@@ -229,9 +234,14 @@ The official spark viewer does not accept uploads above 10MB in size, and settin
 
 :::note
 
-This setting can only be configured using a system property.
+This setting can only be configured using an environment variable or system property.
 
 :::
+
+#### Example (environment variable)
+```shell
+export SPARK_CONTINUOUS_PROFILING_HISTORY_SIZE=60
+```
 
 #### Example (system property)
 ```shell
@@ -251,11 +261,17 @@ The default value is `false`.
 | `true`                | Linux   | `/tmp/`                                   |
 | `false`               | n/a     | `plugins/spark/tmp` (or similar)          |
 
-:::note
+#### Example (config file)
+```json
+{
+    "useOsTmpDir": true
+}
+```
 
-This setting can only be configured using a system property.
-
-:::
+#### Example (environment variable)
+```shell
+export SPARK_USE_OS_TMP_DIR=true
+```
 
 #### Example (system property)
 ```shell
