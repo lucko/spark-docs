@@ -40,7 +40,7 @@ docker run --rm -it ghcr.io/lucko/spark2json view abc123
 
 See the [README](https://github.com/lucko/spark2json#readme) for everything else it can do, including using it as a library or running your own HTTP server.
 
-To have an AI assistant read a report for you, see [Using AI assistants](../guides/Using-AI-assistants).
+To have an AI assistant read a report for you, see [Using AI assistants](./ai-assistants.md).
 
 ## Raw data
 
