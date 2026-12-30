@@ -21,6 +21,7 @@ const sidebars: SidebarsConfig = {
       'misc/Using-async-profiler',
       'misc/About-spark-metrics',
       'misc/Raw-spark-data',
+      'misc/Using-AI-assistants',
       'misc/Placeholders',
       'misc/Info-points',
       'misc/Credits',

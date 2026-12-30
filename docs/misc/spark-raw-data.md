@@ -5,63 +5,47 @@ title: Raw spark data
 
 Occasionally people ask how to get their hands on raw spark data, usually to create cool bots or fancy tools to do fun things with spark's data. This page explains how you can do just that. :sunglasses:
 
-## JSON
+## spark2json
+
+The easiest way to work with raw spark data is [spark2json](https://github.com/lucko/spark2json), a small command line tool and library that converts raw spark data to JSON.
 
 Let's say you have a spark viewer URL: `https://spark.lucko.me/abc123`
 
-The simplest way to obtain the raw metadata for this session is to append the `?raw=1` query string to the end of the URL, and send off an HTTP request:
+```bash
+# print the report as JSON
+npx @lucko/spark2json convert abc123
 
-```http
-GET https://spark.lucko.me/abc123?raw=1
+# browse the JSON interactively in your terminal
+npx @lucko/spark2json view abc123
 ```
 
-You should get some JSON back that looks like:
+You can also use it as a library in your own JavaScript project, after running `npm install @lucko/spark2json`:
 
-```json
-{
-  "type": "sampler",
-  "metadata": {
-    "user": {
-      "type": 1,
-      "name": "Luck",
-      "uniqueId": "c1d60c50-70b5-4722-8057-87767557e50d"
-    },
-    "startTime": 1678186955567
-    // and so on
-}
+```js
+import { fetchSpark } from "@lucko/spark2json";
+
+const data = await fetchSpark("abc123");
+console.log(data.type); // "sampler", "heap" or "health"
 ```
 
-You can also do [JSONPath](https://github.com/json-path/JsonPath) filtering by appending `&path=some.jsonpath.here`. e.g.
+If you'd rather use Docker, there's an image too:
 
-```http
-GET https://spark.lucko.me/abc123?raw=1&path=metadata.platform
+```bash
+# print the report as JSON
+docker run --rm ghcr.io/lucko/spark2json convert abc123
+
+# browse the JSON interactively (needs -it)
+docker run --rm -it ghcr.io/lucko/spark2json view abc123
 ```
 
-```json
-{
-  "type": 0,
-  "name": "Bukkit",
-  "version": "git-Paper-386 (MC: 1.19.3)",
-  "minecraftVersion": "1.19.3",
-  "sparkVersion": 2
-}
-```
-<br />
+See the [README](https://github.com/lucko/spark2json#readme) for everything else it can do, including using it as a library or running your own HTTP server.
 
-:::note
-
-By default, these endpoints only return the **metadata** associated with the session. This should be sufficient for most use-cases.
-
-If you really-really want the actual sampler/heapdump data too, firstly, please consider downloading/parsing the **raw** data yourself. It saves resources at my end! (see below for info)
-
-If this isn't feasible, you can also append `&full=true` to the URL and get **everything** back, but be warned, this can potentially return tens of **megabytes** of JSON!
-
-:::
+To have an AI assistant read a report for you, see [Using AI assistants](../guides/Using-AI-assistants).
 
 ## Raw data
 
-The storage service used by spark is called [bytebin](https://github.com/lucko/bytebin).   
-The specific instance used by spark is: https://spark-usercontent.lucko.me/
+* The storage service used by spark is called [bytebin](https://github.com/lucko/bytebin).
+* The specific instance used by spark is: https://spark-usercontent.lucko.me/
 
 To obtain the raw data for a given profile (e.g. `https://spark.lucko.me/abc123`), send an HTTP GET request to the user content endpoint:
 
@@ -84,7 +68,7 @@ There are currently three content types used by spark:
 * `application/x-spark-heap` - heap data
 * `application/x-spark-health` - health report
 
-You should then use the sampler or heap schema to parse the raw data, depending on what one you get back.
+You should then use the sampler, heap or health schema to parse the raw data, depending on what one you get back.
 
 
 ### Protobuf format
@@ -95,8 +79,18 @@ There are two versions of the schema (although they can both parse the same data
 * spark (Java) schema: https://github.com/lucko/spark/tree/master/spark-common/src/main/proto/spark
 * spark-viewer (TypeScript) schema: https://github.com/lucko/spark-viewer/tree/master/proto
 
-### Example code
+If you're writing your own parser, the [spark2json source code](https://github.com/lucko/spark2json) is a good example to follow.
 
-Here is a simple CLI tool written with Node.js which illustrates how the raw data can be parsed: https://github.com/lucko/spark2json
+## JSON endpoint
 
-(this is actually the code that powers the JSON endpoint above :stuck_out_tongue:)
+If you can't run anything locally and only need a small amount of data, you can add `?raw=1` to a viewer URL to get the report's **metadata** as JSON. Add `&path=` to pick out one part with [JSONPath](https://github.com/JSONPath-Plus/JSONPath).
+
+```http
+GET https://spark.lucko.me/abc123?raw=1&path=metadata.platform
+```
+
+:::caution
+
+Please use [spark2json](#spark2json) instead where you can, especially for bots, scripts and AI agents. The `raw` endpoint runs on shared infrastructure, and has to download and decode the report on the server side for you.
+
+:::
