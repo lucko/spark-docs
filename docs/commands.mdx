@@ -48,7 +48,7 @@ There are some additional flags which can be used to customize the behaviour of 
 
 * `/spark profiler start --interval <milliseconds>` to start the profiler and sample at the given interval (default is 4)
 * `/spark profiler start --thread *` to start the profiler and track all threads.
-* `/spark profiler start --thread <thread name>` to start the profiler and only track specific threads.
+* `/spark profiler start --thread <thread name>` to start the profiler and only track specific threads. The name can start and/or end with a `*` to match multiple threads, e.g. `--thread Worker-*`.
 * `/spark profiler start --thread <thread name pattern> --regex` to start the profiler and only track threads matching the given regex.
 * `/spark profiler start --only-ticks-over <milliseconds>` to start the profiler, but only record samples from ticks which take longer than the given duration.
 * `/spark profiler start --combine-all` to start the profiler but combine all threads under one root node.
@@ -62,6 +62,15 @@ There are some additional flags which can be used to customize the behaviour of 
 
 * `/spark profiler start --alloc --alloc-live-only` to start the memory allocation profiler, only retaining stats for objects that haven't been garbage collected by the end of the profile
 * `/spark profiler start --alloc --interval <bytes>` to start the memory allocation profiler and sample at the given rate in bytes (default is `524287` aka *512 KB*)
+
+#### Folia
+
+On [Folia](https://papermc.io/software/folia), the profiler can group results by region instead of by thread.
+
+* `/spark profiler start --group-by region` to start the profiler and group by region. Regions are tracked as they split and merge.
+* `/spark profiler start --group-by <region-id|area|world>` to group by region id, by nearby regions, or by world instead.
+
+If the profiler was started with one of these, `--group-by` can also be used with `open` and `stop` to view the same profile grouped in a different way.
 
 </div>
 </details>
